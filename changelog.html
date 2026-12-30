@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog — Preflight Build &amp; Asset Doctor for Unity</title>
+  <style>
+    html, body { height: auto; margin: 0; padding: 0; background: #0b1120; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; line-height: 1.65; }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 64px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 28px 32px; margin-top: 20px; }
+    h1 { margin: 0 0 8px; color: #f8fafc; font-size: 28px; }
+    h2 { margin: 0 0 12px; color: #38bdf8; font-size: 20px; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 5px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: #7dd3fc; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="./">&larr; Back to Documentation Portal</a></p>
+  <h1>Preflight Build &amp; Asset Doctor — Changelog</h1>
+  <p style="color:#94a3b8;">Package: <code>com.sealtools.preflight-build-doctor</code> &bull; Semantic Versioning 2.0.0</p>
+  <div class="card">
+    <h2>[1.0.0] — 2026-12-30</h2>
+    <ul>
+      <li><strong>Pure C# 9.0 Editor-Only Core Engine:</strong> Zero runtime assembly footprint (<code>"includePlatforms": ["Editor"]</code>), zero external DLLs, compatible with Unity 2021.3 LTS, 2022.3 LTS, and Unity 6.</li>
+      <li><strong>24 Static Audit Rules (<code>UPB-001</code>..<code>UPB-024</code>):</strong> Covers <code>.meta</code> GUID collisions, orphan/missing/malformed <code>.meta</code> files, Prefab/Scene Missing Scripts (<code>m_Script</code>), broken YAML asset references, iterative 3-color DFS <code>.asmdef</code> circular dependencies, Runtime &rarr; Editor references, comment/string-aware <code>using UnityEditor;</code> and <code>AssetDatabase</code> checks, Texture/Model/Audio RAM &amp; VRAM waste (<code>isReadable: 1</code>, NPOT, missing 3D mipmaps, PCM audio), and Shipping Build Settings / Linux case-collision / Windows <code>MAX_PATH &gt; 180</code> hazards.</li>
+      <li><strong>6 Deterministic Reversible Auto-Fixes (<code>FIX-001</code>..<code>FIX-006</code>):</strong> Dry-run previews, YAML reference remap preview, and reversible JSON backup manifests.</li>
+      <li><strong>3-Tab Unity Editor Window, Release Build Gate &amp; Headless CI Runner:</strong> <code>PreflightDoctorWindow</code>, <code>PreflightBuildGate</code> (<code>IPreprocessBuildWithReport</code>), and <code>PreflightBatchRunner</code> exporting XSS-escaped HTML5, JSON, and SARIF 2.1.0.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

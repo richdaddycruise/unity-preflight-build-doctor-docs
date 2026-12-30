@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preflight Build &amp; Asset Doctor for Unity — Official Documentation</title>
+  <style>
+    html, body { height: auto; margin: 0; padding: 0; background: #0b1120; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; line-height: 1.6; }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px 72px; }
+    .hero { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155; border-radius: 16px; padding: 36px 32px; margin-bottom: 28px; }
+    .eyebrow { display: inline-block; background: rgba(56,189,248,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; padding: 4px 12px; text-transform: uppercase; }
+    h1 { margin: 14px 0 10px; font-size: 32px; color: #f8fafc; letter-spacing: -0.02em; }
+    .subtitle { font-size: 16px; color: #94a3b8; max-width: 860px; margin: 0 0 20px; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .nav-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; padding: 12px 16px; background: #1e293b; border: 1px solid #334155; border-radius: 12px; }
+    .nav-bar a { color: #f1f5f9; font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+    .nav-bar a:hover { background: #334155; text-decoration: none; }
+    h2 { font-size: 22px; color: #f8fafc; margin: 36px 0 14px; border-bottom: 1px solid #1e293b; padding-bottom: 8px; }
+    h3 { font-size: 17px; color: #f1f5f9; margin: 20px 0 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+    .card-title { font-weight: 700; color: #f8fafc; font-size: 15px; margin-bottom: 6px; }
+    .search-bar { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+    input[type="search"] { flex: 1; min-width: 260px; background: #1e293b; border: 1px solid #475569; color: #f8fafc; padding: 11px 16px; border-radius: 10px; font-size: 14px; }
+    select { background: #1e293b; border: 1px solid #475569; color: #f8fafc; padding: 11px 14px; border-radius: 10px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; background: #1e293b; border: 1px solid #334155; border-radius: 12px; overflow: hidden; font-size: 13.5px; }
+    th { text-align: left; background: #0f172a; color: #94a3b8; padding: 13px 15px; border-bottom: 1px solid #334155; font-weight: 600; }
+    td { padding: 12px 15px; border-bottom: 1px solid #283548; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .sev-Error { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .sev-Warning { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+    .fix-tag { display: inline-block; padding: 2px 8px; border-radius: 6px; background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.35); font-family: monospace; font-size: 12px; }
+    pre { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 13px; color: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: rgba(15,23,42,0.7); padding: 2px 6px; border-radius: 5px; font-size: 12.5px; color: #7dd3fc; }
+    .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #1e293b; color: #64748b; font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <span class="eyebrow">Seal Tools &bull; Editor-Only Static Auditor</span>
+    <h1>Preflight Build &amp; Asset Doctor for Unity</h1>
+    <p class="subtitle">Zero-DLL, zero-runtime-overhead static asset &amp; build readiness engine. Detects .meta GUID collisions, Missing Scripts, broken YAML references, iterative 3-color DFS .asmdef cycles, VRAM/RAM importer duplication, and cross-platform CI hazards in milliseconds.</p>
+    <div class="meta-pills">
+      <span class="pill">com.sealtools.preflight-build-doctor v1.0.0</span>
+      <span class="pill">Unity 2021.3 LTS / 2022.3 LTS / Unity 6</span>
+      <span class="pill">24 Audit Rules (UPB-001..024)</span>
+      <span class="pill">6 Reversible Auto-Fixes</span>
+      <span class="pill">HTML + JSON + SARIF 2.1.0</span>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <a href="#quickstart">Quick Start</a>
+    <a href="#rules">24 Audit Rules</a>
+    <a href="#autofixes">6 Deterministic Auto-Fixes</a>
+    <a href="#buildgate">Release Build Gate</a>
+    <a href="#ci">Batchmode CI &amp; SARIF</a>
+    <a href="#license">License</a>
+  </div>
+
+  <h2 id="quickstart">1. Quick Start &amp; Architecture</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Pure Editor-Only Guarantee</div>
+      All assemblies enforce <code>"includePlatforms": ["Editor"]</code> and <code>#if UNITY_EDITOR</code> guards. Zero bytes are ever linked into Standalone, Mobile, WebGL, or Console player binaries.
+    </div>
+    <div class="card">
+      <div class="card-title">3-Tab Editor Window</div>
+      Open <code>Tools &gt; Seal Tools &gt; Preflight Build &amp; Asset Doctor</code> to browse findings, inspect the <code>.asmdef</code> DAG/cycle graph, ping broken assets, and run dry-run auto-fixes.
+    </div>
+    <div class="card">
+      <div class="card-title">Force Text Serialization</div>
+      Ensure <code>Edit &gt; Project Settings &gt; Editor</code> uses <strong>Visible Meta Files</strong> and <strong>Asset Serialization: Force Text</strong> (Unity defaults) so all YAML references are audited.
+    </div>
+  </div>
+
+  <h2 id="rules">2. Searchable Reference: All 24 Static Audit Rules</h2>
+  <div class="search-bar">
+    <input type="search" id="ruleSearch" placeholder="Search rules by ID (e.g. UPB-009), keyword (GUID, asmdef, mipmap, Missing Script, case)..." oninput="filterRules()">
+    <select id="catFilter" onchange="filterRules()">
+      <option value="">All 5 Categories (24 Rules)</option>
+      <option value="MetaAndGuid">.meta &amp; GUID Integrity (4)</option>
+      <option value="PrefabAndSceneYaml">Prefab &amp; Scene YAML (4)</option>
+      <option value="AssembliesAndCode">Assemblies &amp; C# Code (5)</option>
+      <option value="TexturesAudioModels">Textures, Audio &amp; Models (5)</option>
+      <option value="BuildAndShippingHygiene">Build &amp; Shipping Hygiene (6)</option>
+    </select>
+  </div>
+
+  <table id="rulesTable">
+    <thead>
+      <tr>
+        <th style="width:95px;">Rule ID</th>
+        <th style="width:175px;">Category</th>
+        <th style="width:90px;">Severity</th>
+        <th>Rule Title, Detection Logic &amp; Remediation</th>
+        <th style="width:90px;">Auto-Fix</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr id="UPB-001" data-cat="MetaAndGuid"><td><code>UPB-001</code></td><td>.meta &amp; GUID</td><td><span class="badge sev-Error">Error</span></td><td><strong>Duplicate Asset GUID Across .meta Files</strong><br>Two or more <code>.meta</code> files declare the exact same 32-hex GUID (often caused by OS copy-paste of folders). Causes non-deterministic asset resolution.</td><td><span class="fix-tag">FIX-001</span></td></tr>
+      <tr id="UPB-002" data-cat="MetaAndGuid"><td><code>UPB-002</code></td><td>.meta &amp; GUID</td><td><span class="badge sev-Warning">Warning</span></td><td><strong>Orphan .meta File Without Matching Asset</strong><br>A <code>.meta</code> file has no corresponding file or folder on disk, triggering Unity AssetDatabase cleanup warnings and git diff churn.</td><td><span class="fix-tag">FIX-002</span></td></tr>
+      <tr id="UPB-003" data-cat="MetaAndGuid"><td><code>UPB-003</code></td><td>.meta &amp; GUID</td><td><span class="badge sev-Error">Error</span></td><td><strong>Tracked Asset or Folder Missing .meta File</strong><br>An asset or folder under <code>Assets/</code> or local packages lacks a committed <code>.meta</code> file, causing different developers to generate incompatible GUIDs.</td><td>Manual</td></tr>
+      <tr id="UPB-004" data-cat="MetaAndGuid"><td><code>UPB-004</code></td><td>.meta &amp; GUID</td><td><span class="badge sev-Error">Error</span></td><td><strong>Malformed or Invalid 32-Hex GUID Format</strong><br>Detects missing <code>guid:</code> keys, non-lowercase-hex characters, wrong lengths, or all-zero <code>00000000000000000000000000000000</code> GUIDs.</td><td>Manual</td></tr>
+
+      <tr id="UPB-005" data-cat="PrefabAndSceneYaml"><td><code>UPB-005</code></td><td>Prefab &amp; Scene YAML</td><td><span class="badge sev-Error">Error</span></td><td><strong>Missing Script Reference (m_Script Unresolved)</strong><br>Scans <code>.prefab</code>, <code>.unity</code>, and <code>.asset</code> YAML blocks for MonoBehaviours with <code>m_Script: {fileID: 0}</code> or an unresolved script GUID.</td><td>Manual</td></tr>
+      <tr id="UPB-006" data-cat="PrefabAndSceneYaml"><td><code>UPB-006</code></td><td>Prefab &amp; Scene YAML</td><td><span class="badge sev-Error">Error</span></td><td><strong>Broken Serialized Asset GUID Reference</strong><br>Detects serialized YAML properties (materials, sprites, prefabs, audio clips, controllers) referencing an asset GUID missing from the project index.</td><td>Manual</td></tr>
+      <tr id="UPB-007" data-cat="PrefabAndSceneYaml"><td><code>UPB-007</code></td><td>Prefab &amp; Scene YAML</td><td><span class="badge sev-Warning">Warning</span></td><td><strong>Empty or Duplicate Sibling GameObject Name in Scene</strong><br>Parses scene Transform hierarchies (<code>!u!1</code> / <code>!u!4</code> / <code>!u!224</code>) to catch empty <code>m_Name</code> values or duplicate sibling names under the same parent.</td><td>Manual</td></tr>
+      <tr id="UPB-008" data-cat="PrefabAndSceneYaml"><td><code>UPB-008</code></td><td>Prefab &amp; Scene YAML</td><td><span class="badge sev-Warning">Warning</span></td><td><strong>Oversized Resources/ Folder Bloat</strong><br>Flags total <code>Resources/</code> payload exceeding project budget (default 50 MB) or single monolithic assets &gt; 10 MB inside <code>Resources/</code>.</td><td>Manual</td></tr>
+
+      <tr id="UPB-009" data-cat="AssembliesAndCode"><td><code>UPB-009</code></td><td>Assemblies &amp; Code</td><td><span class="badge sev-Error">Error</span></td><td><strong>.asmdef Circular Dependency (Iterative 3-Color DFS)</strong><br>Resolves both assembly-name and <code>GUID:&lt;32hex&gt;</code> references across <code>.asmdef</code>/<code>.asmref</code> files and runs a zero-recursion 3-color DFS to report exact cycles.</td><td>Manual</td></tr>
+      <tr id="UPB-010" data-cat="AssembliesAndCode"><td><code>UPB-010</code></td><td>Assemblies &amp; Code</td><td><span class="badge sev-Error">Error</span></td><td><strong>Duplicate .asmdef Assembly Name</strong><br>Two or more <code>.asmdef</code> files declare the same assembly <code>"name"</code>, halting script compilation.</td><td>Manual</td></tr>
+      <tr id="UPB-011" data-cat="AssembliesAndCode"><td><code>UPB-011</code></td><td>Assemblies &amp; Code</td><td><span class="badge sev-Error">Error</span></td><td><strong>Runtime .asmdef Referencing Editor-Only Assembly</strong><br>A player-compiled assembly references an assembly whose <code>includePlatforms</code> is restricted exclusively to <code>["Editor"]</code>.</td><td>Manual</td></tr>
+      <tr id="UPB-012" data-cat="AssembliesAndCode"><td><code>UPB-012</code></td><td>Assemblies &amp; Code</td><td><span class="badge sev-Error">Error</span></td><td><strong>Unguarded 'using UnityEditor;' in Runtime Script</strong><br>Comment/string/preprocessor-aware C# lexer catches unguarded <code>using UnityEditor;</code> or <code>UnityEditor.*</code> outside <code>Editor/</code> or <code>#if UNITY_EDITOR</code> (including unsafe <code>#if UNITY_EDITOR || DEVELOPMENT_BUILD</code>).</td><td><span class="fix-tag">FIX-005</span></td></tr>
+      <tr id="UPB-013" data-cat="AssembliesAndCode"><td><code>UPB-013</code></td><td>Assemblies &amp; Code</td><td><span class="badge sev-Error">Error</span></td><td><strong>Unguarded AssetDatabase / Editor API Call in Runtime Script</strong><br>Catches unguarded <code>AssetDatabase</code>, <code>EditorUtility</code>, <code>PrefabUtility</code>, or <code>EditorApplication</code> calls in runtime C# code.</td><td><span class="fix-tag">FIX-005</span></td></tr>
+
+      <tr id="UPB-014" data-cat="TexturesAudioModels"><td><code>UPB-014</code></td><td>Textures, Audio &amp; Models</td><td><span class="badge sev-Warning">Warning</span></td><td><strong>Uncompressed or 4K+ Non-UI/Non-Lightmap Texture</strong><br>Checks <code>TextureImporter</code> settings for <code>textureCompression: 0</code> or <code>maxTextureSize &gt;= 4096</code> on non-UI, non-lightmap textures.</td><td>Manual</td></tr>
+      <tr id="UPB-015" data-cat="TexturesAudioModels"><td><code>UPB-015</code></td><td>Textures, Audio &amp; Models</td><td><span class="badge sev-Warning">Warning</span></td><td><strong>Non-Power-of-Two Texture Without NPOT Scaling</strong><br>Reads PNG/TGA/BMP/JPEG headers directly and flags non-UI NPOT textures with <code>npotScale: 0</code> (which disables GPU block compression).</td><td>Manual</td></tr>
+      <tr id="UPB-016" data-cat="TexturesAudioModels"><td><code>UPB-016</code></td><td>Textures, Audio &amp; Models</td><td><span class="badge sev-Warning">Warning</span></td><td><strong>isReadable: 1 CPU/GPU Double-Memory Waste</strong><br>Flags <code>TextureImporter</code> and <code>ModelImporter</code> <code>.meta</code> files leaving Read/Write Enabled (<code>isReadable: 1</code>), doubling RAM + VRAM usage.</td><td><span class="fix-tag">FIX-003</span></td></tr>
+      <tr id="UPB-017" data-cat="TexturesAudioModels"><td><code>UPB-017</code></td><td>Textures, Audio &amp; Models</td><td><span class="badge sev-Warning">Warning</span></td><td><strong>High-Memory Uncompressed PCM Audio</strong><br>Flags <code>AudioImporter</code> clips using uncompressed PCM (<code>compressionFormat: 0</code>) with <code>DecompressOnLoad</code> (<code>loadType: 0</code>).</td><td>Manual</td></tr>
+      <tr id="UPB-018" data-cat="TexturesAudioModels"><td><code>UPB-018</code></td><td>Textures, Audio &amp; Models</td><td><span class="badge sev-Warning">Warning</span></td><td><strong>Missing Mipmaps on Large 3D World Texture</strong><br>Flags 3D default textures (&gt;= 512px) with <code>enableMipMap: 0</code>, preventing GPU texture cache thrashing and shimmering aliasing.</td><td><span class="fix-tag">FIX-004</span></td></tr>
+
+      <tr id="UPB-019" data-cat="BuildAndShippingHygiene"><td><code>UPB-019</code></td><td>Build &amp; Shipping Hygiene</td><td><span class="badge sev-Error">Error</span></td><td><strong>Missing, Disabled, or Empty Build Scene Entry</strong><br>Audits <code>ProjectSettings/EditorBuildSettings.asset</code> for 0 enabled scenes, missing scene files/GUIDs, or stale disabled entries.</td><td>Manual</td></tr>
+      <tr id="UPB-020" data-cat="BuildAndShippingHygiene"><td><code>UPB-020</code></td><td>Build &amp; Shipping Hygiene</td><td><span class="badge sev-Warning">Warning</span></td><td><strong>Development Build or Script Debugging Left Enabled</strong><br>Audits <code>ProjectSettings/</code> for <code>development: 1</code>, <code>allowDebugging: 1</code>, or <code>connectProfiler: 1</code> before release builds.</td><td>Manual</td></tr>
+      <tr id="UPB-021" data-cat="BuildAndShippingHygiene"><td><code>UPB-021</code></td><td>Build &amp; Shipping Hygiene</td><td><span class="badge sev-Warning">Warning</span></td><td><strong>Hot-Path Update Lookups, Debug.Log Spam &amp; allowUnsafeCode</strong><br>Detects <code>FindObjectOfType</code> / <code>GameObject.Find</code> / <code>Camera.main</code> / <code>Debug.Log</code> inside <code>Update()</code> loops, excessive log spam, and runtime <code>allowUnsafeCode</code>.</td><td>Manual</td></tr>
+      <tr id="UPB-022" data-cat="BuildAndShippingHygiene"><td><code>UPB-022</code></td><td>Build &amp; Shipping Hygiene</td><td><span class="badge sev-Error">Error</span></td><td><strong>Stray .psd/.blend/.tmp/.bak Inside Resources or StreamingAssets</strong><br>Catches raw DCC source files and editor backup files inside shipped folders before they bloat or leak into builds.</td><td><span class="fix-tag">FIX-006</span></td></tr>
+      <tr id="UPB-023" data-cat="BuildAndShippingHygiene"><td><code>UPB-023</code></td><td>Build &amp; Shipping Hygiene</td><td><span class="badge sev-Error">Error</span></td><td><strong>Case-Collision Filenames (Linux / Android / iOS Break)</strong><br>Catches files/folders differing only by letter case as well as serialized scene path casing mismatches against disk files.</td><td>Manual</td></tr>
+      <tr id="UPB-024" data-cat="BuildAndShippingHygiene"><td><code>UPB-024</code></td><td>Build &amp; Shipping Hygiene</td><td><span class="badge sev-Warning">Warning</span></td><td><strong>Relative Path Length &gt; 180 Windows CI Hazard</strong><br>Flags deeply nested asset paths that exceed Windows <code>MAX_PATH</code> (260) once combined with workspace and IL2CPP/Bee intermediate folders.</td><td>Manual</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="autofixes">3. Deterministic Auto-Fixes &amp; Reversible Backup Manifests</h2>
+  <p>Every auto-fix supports non-destructive <strong>Dry-Run Preview</strong> (`dryRun: true`) and writes a timestamped JSON backup manifest containing Base64 original file payloads so changes can be reverted bit-for-bit via <code>Undo / Restore Last Backup</code> or <code>PreflightAutoFixer.RestoreFromBackupManifest()</code>.</p>
+  <div class="grid-3">
+    <div class="card"><div class="card-title"><span class="fix-tag">FIX-001</span> Duplicate .meta GUID</div>Assigns deterministic SHA-256 32-hex GUIDs to secondary duplicate <code>.meta</code> files and previews/remaps YAML references.</div>
+    <div class="card"><div class="card-title"><span class="fix-tag">FIX-002</span> Delete Orphan .meta</div>Removes orphan <code>.meta</code> files lacking an asset or folder and stores full original content in the restore manifest.</div>
+    <div class="card"><div class="card-title"><span class="fix-tag">FIX-003</span> Disable isReadable</div>Rewrites <code>isReadable: 1</code> to <code>isReadable: 0</code> across flagged <code>TextureImporter</code> and <code>ModelImporter</code> <code>.meta</code> files.</div>
+    <div class="card"><div class="card-title"><span class="fix-tag">FIX-004</span> Enable 3D Mipmaps</div>Rewrites <code>enableMipMap: 0</code> to <code>enableMipMap: 1</code> across flagged 3D world texture importers.</div>
+    <div class="card"><div class="card-title"><span class="fix-tag">FIX-005</span> Guard UnityEditor</div>Wraps unguarded <code>using UnityEditor;</code> directives in <code>#if UNITY_EDITOR</code> and generates guard templates for inline calls.</div>
+    <div class="card"><div class="card-title"><span class="fix-tag">FIX-006</span> Normalize &amp; Strip</div>Normalizes <code>.meta</code> CRLF line endings to clean LF and strips stray <code>.bak</code>/<code>.tmp</code>/<code>.orig</code> files from staging folders.</div>
+  </div>
+
+  <h2 id="buildgate">4. Release Build Gate (IPreprocessBuildWithReport)</h2>
+  <p><code>PreflightBuildGate</code> hooks into Unity's build pipeline at <code>callbackOrder = 0</code>. When enabled in the <strong>Build Gate &amp; CI</strong> tab, any non-Development player build is automatically audited; if blocking <code>Error</code> findings exist, the build aborts immediately via <code>BuildFailedException</code> and exports fresh reports to <code>Logs/PreflightBuildDoctor/</code>.</p>
+
+  <h2 id="ci">5. Headless CI Batchmode &amp; GitHub Code Scanning (SARIF 2.1.0)</h2>
+  <pre>Unity -batchmode -nographics -quit -projectPath . \
+  -executeMethod SealTools.PreflightBuildDoctor.Editor.PreflightBatchRunner.RunFromCommandLine \
+  -preflightOutputDir Logs/PreflightBuildDoctor \
+  -preflightResourcesMaxMb 50</pre>
+  <p><strong>Exit Codes:</strong> <code>0</code> = Pass (0 blocking findings) &bull; <code>1</code> = Audit Violation (Errors &gt; 0, or Warnings &gt; 0 with <code>-preflightFailOnWarnings</code>) &bull; <code>2</code> = Execution/CLI Error. Upload <code>Logs/PreflightBuildDoctor/PreflightAuditReport.sarif</code> directly to <code>github/codeql-action/upload-sarif@v3</code>.</p>
+
+  <h2 id="license">6. Commercial License &amp; Support</h2>
+  <p><strong>Preflight Build &amp; Asset Doctor for Unity</strong> is licensed under the Unity Asset Store EULA (when purchased via Unity Asset Store) or Seal Tools Direct Commercial License (<code>$39.99 Personal / $129.99 Studio Pro</code>). Zero third-party libraries or external DLLs are included.</p>
+
+  <div class="footer">
+    <span>&copy; 2026 Seal Tools. Preflight Build &amp; Asset Doctor for Unity v1.0.0.</span>
+    <span>Package: <code>com.sealtools.preflight-build-doctor</code></span>
+  </div>
+</div>
+<script>
+function filterRules() {
+  var q = (document.getElementById('ruleSearch').value || '').toLowerCase();
+  var cat = document.getElementById('catFilter').value;
+  var rows = document.querySelectorAll('#rulesTable tbody tr');
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    var matchCat = !cat || r.getAttribute('data-cat') === cat;
+    var matchQ = !q || r.textContent.toLowerCase().indexOf(q) !== -1;
+    r.style.display = (matchCat && matchQ) ? '' : 'none';
+  }
+}
+</script>
+</body>
+</html>
